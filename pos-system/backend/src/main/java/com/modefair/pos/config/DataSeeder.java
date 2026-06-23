@@ -2,8 +2,10 @@ package com.modefair.pos.config;
 
 import com.modefair.pos.model.Category;
 import com.modefair.pos.model.MenuItem;
+import com.modefair.pos.model.Table;
 import com.modefair.pos.repository.CategoryRepository;
 import com.modefair.pos.repository.MenuItemRepository;
+import com.modefair.pos.repository.TableRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
@@ -18,6 +20,9 @@ public class DataSeeder implements CommandLineRunner {
 
     @Autowired
     private MenuItemRepository menuItemRepository;
+
+    @Autowired
+    private TableRepository tableRepository;
 
     @Override
     public void run(String... args) throws Exception {
@@ -164,6 +169,23 @@ public class DataSeeder implements CommandLineRunner {
         dessert2.setPrepType("PREP");
         dessert2.setIsActive(true);
         menuItemRepository.save(dessert2);
+
+        // Seed tables
+        for (int i = 1; i <= 15; i++) {
+            Table table = new Table();
+            table.setTableNumber(i);
+            if (i <= 5) {
+                table.setCapacity(2);
+            } else if (i <= 10) {
+                table.setCapacity(4);
+            } else if (i <= 13) {
+                table.setCapacity(6);
+            } else {
+                table.setCapacity(8);
+            }
+            table.setStatus("VACANT");
+            tableRepository.save(table);
+        }
 
         System.out.println("✅ Seed data loaded successfully!");
     }

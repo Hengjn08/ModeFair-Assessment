@@ -1,0 +1,90 @@
+.table-grid {
+  padding: 20px;
+}
+
+.table-grid h2 {
+  margin-top: 0;
+  color: #333;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.table-card {
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: white;
+  user-select: none;
+}
+
+.table-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.table-number {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.table-capacity {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.table-status {
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.table-server {
+  font-size: 11px;
+  color: #555;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* Status colors */
+.status-vacant {
+  border-color: #4caf50;
+  background-color: #f1f8f4;
+}
+
+.status-vacant .table-status {
+  background-color: #4caf50;
+  color: white;
+}
+
+.status-occupied {
+  border-color: #ff9800;
+  background-color: #fff3f0;
+}
+
+.status-occupied .table-status {
+  background-color: #ff9800;
+  color: white;
+}
+
+.status-pending {
+  border-color: #f44336;
+  background-color: #ffebee;
+}
+
+.status-pending .table-status {
+  background-color: #f44336;
+  color: white;
+}
